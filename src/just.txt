@@ -1,0 +1,91 @@
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+
+export default function ParallaxSections() {
+  // Reference to entire container
+  const containerRef = useRef(null);
+
+  // Scroll tracking relative to container
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+
+  // Section 1: moves a little slower (parallax)
+  const section1Y = useTransform(scrollYProgress, [0, 1], [0, -100]);
+
+  // Section 2: moves a bit faster (parallax)
+  const section2Y = useTransform(scrollYProgress, [0, 1], [0, -200]);
+
+  // Overlay opacity when Section 1 scrolls past
+  // We fade in the overlay after ~30% scroll
+  const overlayOpacity = useTransform(scrollYProgress, [0.3, 0.6], [0, 0.5]);
+
+  return (
+    <div ref={containerRef} className="relative w-full">
+      {/* Section 1 */}
+      <motion.section
+        style={{ y: section1Y }}
+        className="relative h-screen bg-blue-600 flex items-center justify-center"
+      >
+        <h1 className="text-5xl text-white font-bold z-10">Section 1</h1>
+
+        {/* Dark Overlay */}
+        <motion.div
+          style={{ opacity: overlayOpacity }}
+          className="absolute inset-0 bg-black pointer-events-none"
+        />
+      </motion.section>
+
+      {/* Section 2 */}
+      <motion.section
+        style={{ y: section2Y }}
+        className="h-screen bg-gray-900 text-white flex items-center justify-center"
+      >
+        <h2 className="text-4xl font-semibold">Section 2</h2>
+      </motion.section>
+    </div>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <div className='bg-white pl:0 pr:0 md:pl-20 py-4 pr-4 sticky top-0 z-20'>
+    <nav className='sm:block md:flex items-center justify-between '>
+      {/* Mobile Nav  */}
+      <div className='md:hidden flex flex-row items-center justify-center '>
+       <h2 className='font-bold text-black   text-base'>acuity:scheduling</h2>
+       <FaBars className='text-black w-5 h-5 text-right' />
+     </div>
+        {/* LOGO */}
+    
+     <h2 className='font-bold text-black hidden md:block text-base'>acuity:scheduling</h2>
+      {/* Nav Links */}
+    <div className='hidden md:flex flex-row gap-4 text-sm font-light text-black'>
+        <div><span>Product</span></div>
+         <div><span>Resources</span></div>
+          <div><span>Pricing</span></div>
+    </div >
+        {/* Login */}
+     <div className='hidden md:flex flex-row justify-end gap-4 items-center'>
+        <span className='text-black text-sm'>Log in</span>
+        <button className='text-white rounded-lg  text-sm px-3 py-2 bg-emerald-950'>Get started</button>
+        </div>
+    </nav>
+        
+    </div>
